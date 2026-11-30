@@ -175,7 +175,7 @@ export default function WorkoutScreen({ onHome }: { onHome: () => void }) {
         {routine && checklist('Cool-down', routine.cooldown, d.cooldownDone, 'cooldownDone', 'about 5 min')}
 
         <div className="mt-6 flex gap-2">
-          <ConfirmButton className="ghost flex-1" confirmText="Tap again to discard" onConfirm={() => { setDraft(null); onHome(); }}>Discard workout</ConfirmButton>
+          <ConfirmButton className="ghost flex-1" confirmText="Tap again to cancel" onConfirm={() => { setDraft(null); toast('Workout cancelled. Nothing saved'); onHome(); }}>Cancel workout</ConfirmButton>
           <button className="btn flex-1" onClick={finish}>Finish workout</button>
         </div>
       </div>

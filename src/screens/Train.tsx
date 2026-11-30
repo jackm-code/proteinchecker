@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { put, remove, useStore } from '../lib/store';
+import { put, remove, setDraft, useStore } from '../lib/store';
 import { DEFAULT_ROUTINES, CARDIO_TYPES, exOf } from '../lib/programme';
 import { cardioRow, nextRoutine, startWorkout } from '../lib/workout';
 import { dur, fmtDay, fmtKg, fmtTime } from '../lib/dates';
@@ -50,7 +50,10 @@ export default function Train({ onOpenWorkout }: { onOpenWorkout: () => void }) 
       {draft && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-done px-4 py-3.5">
           <div><b>{draft.name} in progress</b><div className="mut">Started {fmtTime(new Date(draft.started))}</div></div>
-          <button className="btn" onClick={onOpenWorkout}>Resume</button>
+          <div className="flex gap-2">
+            <ConfirmButton confirmText="Tap again to cancel" onConfirm={() => { setDraft(null); toast('Workout cancelled. Nothing saved'); }}>Cancel</ConfirmButton>
+            <button className="btn" onClick={onOpenWorkout}>Resume</button>
+          </div>
         </div>
       )}
 
