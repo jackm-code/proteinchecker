@@ -30,7 +30,7 @@ export default function More() {
 
   const status = !supabase ? 'Sync isn’t set up in this build, so data stays on this phone.'
     : !session ? 'Not signed in. Everything is saved on this phone and will upload when you sign in.'
-    : sync === 'synced' ? 'Synced to your account.'
+    : sync === 'synced' ? (session.user.is_anonymous ? 'Synced automatically, no login needed.' : 'Synced to your account.')
     : sync === 'syncing' ? 'Syncing…'
     : sync === 'offline' ? `Offline. ${pending} change${pending === 1 ? '' : 's'} saved on this phone, will upload when you’re back online.`
     : `Couldn’t sync (${syncError}). Your data is safe on this phone.`;
@@ -53,9 +53,9 @@ export default function More() {
       )}
       {session && (
         <div className="mt-3 flex flex-wrap gap-2">
-          <span className="mut self-center">{session.user.email}</span>
+          {session.user.email && <span className="mut self-center">{session.user.email}</span>}
           <button className="ghost" onClick={() => pull().then(flush)}>Sync now</button>
-          <button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button>
+          {!session.user.is_anonymous && <button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button>}
         </div>
       )}
 
