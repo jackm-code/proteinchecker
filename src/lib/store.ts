@@ -198,6 +198,12 @@ export async function initSync() {
     if (!session) { state.sync = 'local'; emit(); }
   });
   if (state.session) await pull();
+  else {
+    // No login needed: sign in quietly as an anonymous user so workouts reach the
+    // server for the weekly review. Stays local-only if anonymous sign-ins are off.
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) { state.syncError = error.message; emit(); }
+  }
   window.addEventListener('online', () => flush());
   // Phone apps resume rather than reload, so fetch fresh data (e.g. Monday's new plan) when reopened.
   let lastPull = Date.now();
