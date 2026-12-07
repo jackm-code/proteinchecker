@@ -15,10 +15,9 @@ export function Plate({ k, size = 64 }: { k: string; size?: number }) {
     style={{ width: size, height: size, fontSize: size * 0.47, boxShadow: 'inset 0 0 0 6px rgba(0,0,0,.18), inset 0 0 0 20px rgba(255,255,255,.08)' }}>{k}</div>;
 }
 
+/** Always the original A/B/C. Plans written to the server (e.g. weekly top-ups) are ignored. */
 export function useRoutines(): Routine[] {
-  const r = useStore(s => s.data.routines);
-  const list = Object.values(r);
-  return (list.length ? list : DEFAULT_ROUTINES).sort((a, b) => a.key.localeCompare(b.key));
+  return DEFAULT_ROUTINES;
 }
 
 export default function Train({ onOpenWorkout }: { onOpenWorkout: () => void }) {

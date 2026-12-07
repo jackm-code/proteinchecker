@@ -30,7 +30,7 @@ interface State {
 }
 
 const LS = 'fit.v1';
-const SEED_VERSION = 1;
+const SEED_VERSION = 2;
 const empty = (): Rows => Object.fromEntries(TABLES.map(t => [t, {}])) as Rows;
 
 function load(): State {
@@ -102,9 +102,14 @@ export const all = <T extends TableName>(table: T): Tables[T][] => Object.values
 /* ---------- first-run seed: programme + Mon 23 / Wed 25 Nov workouts ---------- */
 export function ensureSeed() {
   if (state.seeded >= SEED_VERSION) return;
+  if (state.seeded >= 1) {
+    // v2: reset A/B/C to the original programme, overwriting any weekly-review plan on the server.
+    put('routines', DEFAULT_ROUTINES);
+    state.seeded = SEED_VERSION; emit();
+    return;
+  }
   const has = (t: TableName, id: string) => !!state.data[t][id];
-  // Seed rows carry an old timestamp, so anything already on the server
-  // (like next week's plan from the weekly review) always wins over them.
+  // Seed rows carry an old timestamp, so logged data already on the server wins over them.
   const OLD = '2000-01-01T00:00:00.000Z';
   put('routines', DEFAULT_ROUTINES.filter(r => !has('routines', r.id)), OLD);
   put('workouts', SEED.workouts.filter(w => !has('workouts', w.id)), OLD);
