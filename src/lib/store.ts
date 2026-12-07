@@ -30,7 +30,7 @@ interface State {
 }
 
 const LS = 'fit.v1';
-const SEED_VERSION = 2;
+const SEED_VERSION = 3;
 const empty = (): Rows => Object.fromEntries(TABLES.map(t => [t, {}])) as Rows;
 
 function load(): State {
@@ -103,7 +103,7 @@ export const all = <T extends TableName>(table: T): Tables[T][] => Object.values
 export function ensureSeed() {
   if (state.seeded >= SEED_VERSION) return;
   if (state.seeded >= 1) {
-    // v2: reset A/B/C to the original programme, overwriting any weekly-review plan on the server.
+    // v2+: reset A/B/C to the programme in code, overwriting any weekly-review plan on the server.
     put('routines', DEFAULT_ROUTINES);
     state.seeded = SEED_VERSION; emit();
     return;

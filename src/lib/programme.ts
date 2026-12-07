@@ -24,6 +24,8 @@ export const EXERCISES: Exercise[] = [
   X('ab-crunch-machine', 'Ab Crunch Machine', 'abs', [], 'machine', false, 2.5),
   X('cable-crunch', 'Cable Crunch (Kneeling)', 'abs', [], 'cable', false, 2.5),
   X('hanging-knee-raise', 'Hanging Knee Raise', 'abs', [], 'bodyweight', false, 0),
+  X('side-plank', 'Side Plank', 'abs', [], 'bodyweight', false, 0),
+  X('ab-wheel-rollout', 'Ab Wheel Rollout', 'abs', ['back'], 'bodyweight', false, 0),
   X('db-rdl', 'Romanian Deadlift (Dumbbell)', 'hams_glutes', ['back'], 'dumbbell', true, 2.5),
   X('db-ohp', 'Seated Overhead Press (Dumbbell)', 'shoulders', ['triceps'], 'dumbbell', true, 2.5),
   X('hip-thrust', 'Hip Thrust (Barbell)', 'hams_glutes', ['quads'], 'barbell', true, 5, 20),
@@ -53,7 +55,7 @@ export const formUrl = (name: string) =>
 const R = (exercise_id: string, sets: number, rep_min: number, rep_max: number, rest_s: number, notes = '') =>
   ({ exercise_id, sets, rep_min, rep_max, rest_s, notes });
 
-/** Programme v1, 26 Nov 2026: the original handover spec. Fixed: the app always uses these. */
+/** Programme v1, 26 Nov 2026 (handover spec), plus ab work on A and C added 7 Dec. The app always uses these. */
 export const DEFAULT_ROUTINES: Routine[] = [
   {
     id: 'routine-A', key: 'A', name: 'Full Body A', sub: 'Monday · strength base', day_hint: 1,
@@ -64,6 +66,8 @@ export const DEFAULT_ROUTINES: Routine[] = [
       R('seated-leg-curl', 3, 12, 15, 90),
       R('seated-incline-curl', 3, 10, 12, 90),
       R('db-triceps-ext', 3, 10, 12, 90),
+      R('ab-crunch-machine', 3, 10, 15, 75, 'Curl ribs toward hips. Add weight once all sets hit 15.'),
+      R('side-plank', 2, 30, 45, 45, 'Log seconds as reps, one set per side. Hips high, body in a straight line.'),
     ],
     warmup: ['3–5 min easy bike or rower', 'Hip openers and leg swings (10 each side)', 'Cat-cow ×8 and dead bugs ×8 each side', 'Ramp-up sets on your first lift (shown below)'],
     cooldown: ['2–3 min easy walk or bike', 'Hip flexor stretch 30s each side', 'Hamstring stretch 30s each side', 'Lat stretch 30s each side'],
@@ -94,6 +98,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       R('cable-lateral-raise', 3, 12, 15, 75),
       R('reverse-pec-deck', 3, 12, 15, 60, 'Or face pull'),
       R('standing-calf-raise', 3, 10, 15, 75, 'Pause 2s at the bottom'),
+      R('ab-wheel-rollout', 3, 8, 12, 75, 'Start from your knees. Roll only as far as you can keep your lower back flat.'),
     ],
     warmup: ['3–5 min easy bike or rower', 'Hip openers and leg swings (10 each side)', 'Arm circles ×10 each way', 'Cat-cow ×8 and dead bugs ×8 each side', 'Ramp-up sets on your first lift (shown below)'],
     cooldown: ['2–3 min easy walk or bike', 'Hamstring stretch 30s each side', 'Hip flexor stretch 30s each side', 'Chest doorway stretch 30s each side'],
