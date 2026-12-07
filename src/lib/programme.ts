@@ -53,7 +53,7 @@ export const formUrl = (name: string) =>
 const R = (exercise_id: string, sets: number, rep_min: number, rep_max: number, rest_s: number, notes = '') =>
   ({ exercise_id, sets, rep_min, rep_max, rest_s, notes });
 
-/** Programme v1, 26 Nov 2026. */
+/** Programme v1, 26 Nov 2026: the original handover spec. Fixed: the app always uses these. */
 export const DEFAULT_ROUTINES: Routine[] = [
   {
     id: 'routine-A', key: 'A', name: 'Full Body A', sub: 'Monday · strength base', day_hint: 1,
@@ -77,8 +77,8 @@ export const DEFAULT_ROUTINES: Routine[] = [
       R('goblet-squat', 3, 10, 12, 120),
       R('lat-pulldown', 3, 10, 12, 105),
       R('cable-fly-low-high', 3, 12, 15, 90, 'Deep stretch at the bottom'),
-      R('ab-crunch-machine', 3, 10, 15, 75, 'Replaces the kneeling cable crunch. Curl ribs toward hips. No machine? Do weighted crunches holding a plate or dumbbell.'),
-      R('hanging-knee-raise', 3, 8, 12, 75, 'Tuck pelvis up at the top, no swinging. Next step: 1s pause at the top, then straight legs.'),
+      R('cable-crunch', 3, 10, 15, 75, 'Curl ribs toward hips; hips stay still'),
+      R('hanging-knee-raise', 3, 8, 12, 75, 'Tuck pelvis up at the top, no swinging. Swap to reverse crunch if grip fails first'),
     ],
     warmup: ['3–5 min easy bike or rower', 'Arm circles ×10 each way', 'Band pull-aparts ×15', 'Cat-cow ×8 and dead bugs ×8 each side', 'Ramp-up sets on your first lift (shown below)'],
     cooldown: ['2–3 min easy walk or bike', 'Chest doorway stretch 30s each side', 'Lat stretch 30s each side', 'Hip flexor stretch 30s each side'],

@@ -1,6 +1,6 @@
 import { TABLES, type SetLog, type Workout } from './types';
 import { all, getState, put } from './store';
-import { EXERCISES, slug } from './programme';
+import { DEFAULT_ROUTINES, EXERCISES, slug } from './programme';
 import { weeklyReview } from './calc';
 import { dayKey, shiftDay, uid } from './dates';
 
@@ -56,8 +56,8 @@ export function weeklySnapshot(ws: string) {
       const d = (acc[f.day] ||= { protein_g: 0, kcal: 0, items: 0 }); d.protein_g += f.protein_g; d.kcal += f.kcal; d.items++; return acc;
     }, {} as Record<string, { protein_g: number; kcal: number; items: number }>)).map(([day, v]) => ({ day, ...v })),
     protein_target: s.prefs.proteinTarget,
-    routines: all('routines'),
-    computed_review: weeklyReview(all('set_logs'), all('workouts'), all('routines'), ws),
+    routines: DEFAULT_ROUTINES,
+    computed_review: weeklyReview(all('set_logs'), all('workouts'), DEFAULT_ROUTINES, ws),
     history_set_count: all('set_logs').filter(x => !ids.has(x.workout_id)).length,
   };
 }
